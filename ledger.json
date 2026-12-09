@@ -1,0 +1,66 @@
+[
+  {
+    "at": "2026-12-01T00:00:00Z",
+    "expires_at": null,
+    "hash": "6797b21aacd868b0fd9354346ec1e4a6b88eb02e50dc3bdd44e35b6554a1749c",
+    "id": "g1",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "role": "author",
+    "sequence": 1,
+    "subject": "demo",
+    "type": "grant"
+  },
+  {
+    "at": "2026-12-02T00:00:00Z",
+    "expires_at": null,
+    "hash": "886d8e41697698a5b9aa8398d159f826baa31032f6514ff61ebd4d024c9daf44",
+    "id": "g2",
+    "prev_hash": "6797b21aacd868b0fd9354346ec1e4a6b88eb02e50dc3bdd44e35b6554a1749c",
+    "role": "deployer",
+    "sequence": 2,
+    "subject": "demo",
+    "type": "grant"
+  },
+  {
+    "at": "2026-12-03T00:00:00Z",
+    "expires_at": "2026-12-04T00:00:00Z",
+    "hash": "c2df13bfe749e130f730047959981b7cf9692fd284af32e00c969f295e2e7bab",
+    "id": "g3",
+    "prev_hash": "886d8e41697698a5b9aa8398d159f826baa31032f6514ff61ebd4d024c9daf44",
+    "role": "viewer",
+    "sequence": 3,
+    "subject": "demo",
+    "type": "grant"
+  },
+  {
+    "at": "2026-12-04T00:00:00Z",
+    "grant_id": "g2",
+    "hash": "b6f81c919d247c5aaa6e2696557ae53cfee55dd5726cf8f27fb8465414ecb6ae",
+    "id": "d1",
+    "owner": "release-owner",
+    "prev_hash": "c2df13bfe749e130f730047959981b7cf9692fd284af32e00c969f295e2e7bab",
+    "sequence": 4,
+    "type": "decision",
+    "verdict": "remove"
+  },
+  {
+    "at": "2026-12-06T00:00:00Z",
+    "grant_id": "g2",
+    "hash": "ba48de6b7343f03e6eb7e33b6b08b4a4fe4457aa33040e75e459ab076924722f",
+    "id": "r1",
+    "prev_hash": "b6f81c919d247c5aaa6e2696557ae53cfee55dd5726cf8f27fb8465414ecb6ae",
+    "sequence": 5,
+    "type": "revoke"
+  },
+  {
+    "at": "2026-12-07T00:00:00Z",
+    "expires_at": null,
+    "hash": "199631ff6805bd62f4e366c92993c43ba38998df548c3455e522c5cb33abf269",
+    "id": "g4",
+    "prev_hash": "ba48de6b7343f03e6eb7e33b6b08b4a4fe4457aa33040e75e459ab076924722f",
+    "role": "viewer",
+    "sequence": 6,
+    "subject": "demo",
+    "type": "grant"
+  }
+]

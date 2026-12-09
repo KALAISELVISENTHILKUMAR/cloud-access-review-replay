@@ -1,0 +1,4 @@
+{
+  "owners": {"author": "app-owner", "deployer": "release-owner", "viewer": "app-owner"},
+  "conflicts": [["author", "deployer"]]
+}
