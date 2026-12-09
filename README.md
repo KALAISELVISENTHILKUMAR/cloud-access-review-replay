@@ -25,3 +25,28 @@ The first command finds one author/deployer conflict for the synthetic subject `
 ## Limits
 
 The policy and pins must be supplied from trusted sources; the program does not authenticate actors or sign inputs. This is not an IAM simulator: it understands no wildcards, inheritance, provider policy semantics, real accounts or deployment. It loads the full ledger in memory and enumerates role pairs per subject. Synthetic fixtures and AI-assisted implementation, verified locally.
+
+## Live local monitor
+
+Start in the foreground, then paste a JSONL message from `live-demo.jsonl`
+followed by Enter. Repeat with the next line to see the next update before EOF.
+On most POSIX terminals Ctrl+D closes the input stream; Ctrl+C interrupts the
+process without saving state. Reproducible batch-fed live session:
+
+```sh
+python live.py policy.json --at 2026-12-01T00:00:00Z < live-demo.jsonl
+python -m unittest -v
+```
+
+Replay local recorded ledger entries as they arrive. A tick can advance the review clock to reveal expirations. Reject wrong sequences, broken hashes and disallowed recorded transitions without changing accepted state. To resume a trusted prefix, pass --seed and --checkpoint with an independently held prefix checkpoint. Updates emit the candidate head and current entitlement findings.
+
+Input is limited to complete lines of at most 32 KiB, with a bounded number
+of accepted records per session. Invalid records produce a structured
+`rejected` result without committing the proposed state; exit 2 indicates at
+least one rejection. Valid reports, including policy findings, are evidence for
+operator review and are not incident or access-management actions.
+
+**Interview tradeoff:** A hash chain proves consistency against a trusted prefix, not the identity of the producer. An untrusted suffix can still be fabricated by a party able to produce hashes. Replaying the bounded ledger after every event is intentionally clear rather than optimized. Never upload live cloud credentials or permission logs; no grant or revoke calls are made.
+
+AI-assisted implementation, verified locally with an active subprocess and
+synthetic inputs only; no cloud or production deployment.
